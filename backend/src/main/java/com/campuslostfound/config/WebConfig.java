@@ -13,10 +13,13 @@ public class WebConfig implements WebMvcConfigurer {
     @Value("${app.upload-dir}")
     private String uploadDir;
 
+    @Value("${app.cors-origins}")
+    private String corsOrigins;
+
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-                .allowedOrigins("http://localhost:5173")
+                .allowedOriginPatterns(corsOrigins.split(","))
                 .allowedMethods("*")
                 .allowedHeaders("*");
     }

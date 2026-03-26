@@ -2,9 +2,9 @@ spring:
   application:
     name: campus-lost-found-backend
   datasource:
-    url: jdbc:mysql://localhost:3306/campus_lost_found
-    username: root
-    password: root
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,7 +15,8 @@ spring:
       max-request-size: 5MB
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 app:
   upload-dir: ${UPLOAD_DIR:uploads}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
